@@ -1,0 +1,5 @@
+deps/
+position.json
+__pycache__/
+preferences.json
+*.json.tmp
