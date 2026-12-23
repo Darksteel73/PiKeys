@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+cd "$(dirname "$0")"
 mkdir -p deps
 for pair in vk:virtual-keyboard-unstable-v1 focus:wlr-foreign-toplevel-management-unstable-v1; do
     file="deps/${pair%%:*}.xml"
@@ -8,7 +9,6 @@ for pair in vk:virtual-keyboard-unstable-v1 focus:wlr-foreign-toplevel-managemen
         mv "$file.part" "$file"
     fi
 done
-cd "$(dirname "$0")"
 scanner=deps/usr/bin/wayland-scanner
 if [ ! -x "$scanner" ]; then scanner=wayland-scanner; fi
 echo '7ad7870003ecd592cae47dc19d277a609b7f18fd7b7be012623cf3225a7294f5  deps/vk.xml' | sha256sum -c -
