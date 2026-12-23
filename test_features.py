@@ -80,6 +80,15 @@ def check():
             click('pad')
             assert b.frame[2]>780
             click('settings')
+            assert b.opts.language == 'en'
+            click('language')
+            assert b.opts.language == 'ru' and not b.ru
+            assert ctl.captions(b.opts)['Панель'] == 'Панель'
+            click('RU')
+            click('language')
+            assert b.opts.language == 'en' and b.ru
+            click('language')
+            click('EN')
             for option in ('secondary','opacity','interval','delay','fixed'):
                 click(option)
             assert b.opts.secondary and b.opts.opacity==90 and b.opts.interval==45

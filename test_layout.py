@@ -52,6 +52,18 @@ class LayoutTest(unittest.TestCase):
                         self.assertTrue(x+width<=a or a+u<=x or y+height<=b or b+v<=y,
                                         (key,other))
 
+    def test_english_captions(self):
+        for rate in ctl.RATES:
+            opts = ctl.Options.load({'interval':rate})
+            self.assertEqual(opts.language, 'en')
+            titles = ctl.captions(opts)
+            self.assertEqual(titles['Панель'], 'Tools')
+            for panel in ctl.LAYERS:
+                for row in ctl.panel_rows(panel):
+                    for key in row:
+                        self.assertNotRegex(titles.get(key,key), '[А-Яа-яЁё]')
+            self.assertNotRegex(' '.join(titles.values()), '[А-Яа-яЁё]')
+
     def test_no_path_from_previous_label(self):
         c = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 200,100))
         c.move_to(1,1)

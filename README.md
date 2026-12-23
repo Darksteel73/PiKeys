@@ -4,9 +4,9 @@
 
 PiKeys is a floating virtual keyboard for **Wayland and Labwc**. Use a mouse to type into a terminal or browser, move the keyboard away from the text cursor, and resize it without changing your desktop layout.
 
-![PiKeys showing the function row and a Latin keyboard with smaller Cyrillic legends](pikeys.png)
+![PiKeys showing the Tools panel and English layout](pikeys.png)
 
-**Tested on Raspberry Pi 5 with 64-bit Raspberry Pi OS (Debian 13 Trixie) and Labwc.** The keys support English and Russian. Panel labels are in Russian. Other Wayland compositors need the virtual keyboard and GTK layer shell protocols. X11 is unsupported.
+**Tested on Raspberry Pi 5 with 64-bit Raspberry Pi OS (Debian 13 Trixie) and Labwc.** The keys support English and Russian. The interface defaults to English. Click the gear, then **Language: English** to switch to Russian. This setting is saved independently of the typing layout. Other Wayland compositors need the virtual keyboard and GTK layer shell protocols. X11 is unsupported.
 
 ## Installation
 
@@ -30,13 +30,13 @@ Click a text field first, then use the on-screen keys. PiKeys sends input to the
 | Control | Action |
 | --- | --- |
 | Top handle / lower right corner | Drag to move / resize. Double-click the handle to restore 900 × 300. |
-| RU · EN | Choose a layout. Enable **Второй алфавит** in settings to see both alphabets. |
-| Панель | Clipboard shortcuts, undo, redo, select all and LXTerminal launcher. |
+| RU · EN | Choose a layout. Enable **Dual labels** in settings to see both alphabets. |
+| Tools | Clipboard shortcuts, undo, redo, select all and LXTerminal launcher. |
 | Fn · #+= · 123 | Function and navigation keys, symbols and a separate number pad. |
-| Gear | Opacity, repeat speed and delay, position lock and edge docking. |
+| Gear | Interface language, opacity, repeat speed and delay, position lock and edge docking. |
 | Minus / cross | Collapse to a movable button / hide. Run PiKeys again to show it. |
 
-**Terminal tip.** Enable **Панель → Режим терминала** to send Ctrl+Shift+C and Ctrl+Shift+V with the copy and paste buttons. Switch it off for ordinary text fields. The launcher requires LXTerminal.
+**Terminal tip.** Enable **Tools → Terminal mode** to send Ctrl+Shift+C and Ctrl+Shift+V with the copy and paste buttons. Switch it off for ordinary text fields. The launcher requires LXTerminal.
 
 Tap a modifier once for the next key, twice to lock it, or drag from Ctrl to a letter. **Сброс клавиш** clears modifiers. Hold a letter, arrow or Backspace to repeat. With the wlr foreign toplevel protocol, PiKeys cancels pending input when it detects a switch to another window. It cannot detect changes between fields in the same window.
 

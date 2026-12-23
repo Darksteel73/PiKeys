@@ -203,6 +203,7 @@ def draw(c,w,h,rows,ru,mods,hover=None,pressed=None,*,panel='',opts=ctl.Options(
         icon(c,'restore',w/2,h/2,36,INK if hover==0 else TINT)
         c.restore()
         return boxes
+    captions = ctl.captions(opts)
     bar = boxes[0][2]
     cy = bar/2
     x,_,tab,_,_ = boxes[3]
@@ -217,7 +218,7 @@ def draw(c,w,h,rows,ru,mods,hover=None,pressed=None,*,panel='',opts=ctl.Options(
     grip = TINT if hover==1 or pressed==1 else '707789'
     mid = boxes[1][0]+boxes[1][2]/2
     if opts.fixed:
-        label(c,'Закреплено',mid,cy,12*scale,TINT,boxes[1][2]-4)
+        label(c,captions['locked'],mid,cy,12*scale,TINT,boxes[1][2]-4)
     else:
         plate(c,mid-22*scale,cy-2,44*scale,4,2,grip)
     for i in (0, *range(5,HEADER)):
@@ -233,7 +234,7 @@ def draw(c,w,h,rows,ru,mods,hover=None,pressed=None,*,panel='',opts=ctl.Options(
         else:
             title = '123' if action=='pad' else action
             if action=='Панель':
-                title = 'Панель'
+                title = captions[action]
                 cx -= 5*scale
                 c.set_line_width(1.5)
                 c.set_source_rgb(*rgb(ink))
@@ -255,7 +256,6 @@ def draw(c,w,h,rows,ru,mods,hover=None,pressed=None,*,panel='',opts=ctl.Options(
         c.line_to(w-15*scale-offset,h-6*scale)
         c.stroke()
 
-    captions = ctl.captions(opts)
     first = HEADER + sum(map(len,ctl.panel_rows(panel)))
     alt = [k for row in secondary for k in row] if secondary else []
     selected = {opts.dock or 'free'} | {k for k in ('fixed','terminal','secondary') if getattr(opts,k)}

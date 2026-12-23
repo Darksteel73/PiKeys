@@ -17,6 +17,7 @@ ALPHAS = (100,90,80,70,60)
 
 @dataclass(frozen=True)
 class Options:
+    language: str = "en"
     opacity: int = 100
     interval: int = 75
     delay: int = 550
@@ -29,7 +30,7 @@ class Options:
     @classmethod
     def load(cls, data):
         values = {}
-        choices = dict(opacity=ALPHAS, interval=RATES, delay=DELAYS,
+        choices = dict(language=('en','ru'), opacity=ALPHAS, interval=RATES, delay=DELAYS,
                        dock=('', 'left', 'right', 'top', 'bottom'))
         for field in fields(cls):
             value = data.get(field.name)
@@ -38,6 +39,8 @@ class Options:
         return cls(**values)
 
     def toggle(self, key):
+        if key == 'language':
+            return replace(self,language='ru' if self.language=='en' else 'en')
         for name, choices in [('opacity',ALPHAS),('interval',RATES),('delay',DELAYS)]:
             if key == name:
                 i = choices.index(getattr(self,name))
@@ -57,14 +60,28 @@ def panel_rows(panel):
     if panel == '#+=':
         return SYMBOLS
     if panel == 'settings':
-        return [['opacity','interval','delay'],['secondary','fixed','standard'],
+        return [['opacity','interval','delay'],['language','secondary','fixed','standard'],
                 ['free','left','top','bottom','right']]
     return []
 
 
 def captions(o):
+    if o.language == 'en':
+        rate = ('Slow','Normal','Fast')[RATES.index(o.interval)]
+        return {
+            'Панель':'Tools', 'locked':'Locked', 'language':'Language: English',
+            'Вставить':'Paste', 'Копировать':'Copy', 'Вырезать':'Cut',
+            'Выделить всё':'Select all', 'Отмена':'Undo', 'Повтор':'Redo',
+            'Super':'Start', 'open':'Open terminal', 'terminal':'Terminal mode',
+            'reset':'Reset keys', 'opacity':f'Opacity {o.opacity}%',
+            'interval':f'Repeat · {rate}', 'delay':f'Delay {o.delay} ms',
+            'fixed':'Lock position', 'standard':'Size 900 × 300',
+            'secondary':'Dual labels', 'free':'Free', 'top':'Top',
+            'bottom':'Bottom', 'left':'Left', 'right':'Right',
+        }
     rate = ('медленно','средне','быстро')[RATES.index(o.interval)]
-    return {'Super':'Пуск','open':'Открыть терминал', 'terminal':'Режим терминала', 'reset':'Сброс клавиш',
+    return {'Панель':'Панель','locked':'Закреплено','language':'Язык: Русский',
+            'Super':'Пуск','open':'Открыть терминал', 'terminal':'Режим терминала', 'reset':'Сброс клавиш',
             'opacity':f'Непрозрачность {o.opacity}%', 'interval':f'Повтор · {rate}',
             'delay':f'Задержка {o.delay} мс','fixed':'Блокировка окна',
             'standard':'Размер 900 × 300','secondary':'Второй алфавит',
